@@ -3,62 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>To-Do App</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f4f4;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-    .container {
-      background-color: white;
-      padding: 20px;
-      border-radius: 5px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-    h1 {
-      text-align: center;
-    }
-    form {
-      display: flex;
-      justify-content: space-between;
-    }
-    input[type="text"] {
-      width: 80%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 3px;
-    }
-    button {
-      padding: 10px 15px;
-      border: none;
-      background-color: #28a745;
-      color: white;
-      border-radius: 3px;
-      cursor: pointer;
-    }
-    .deleteBtn {
-      background-color: #dc3545;
-    }
-    ul {
-      list-style-type: none;
-      padding-left: 0;
-    }
-    li {
-      padding: 10px;
-      background-color: #f9f9f9;
-      margin-bottom: 5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    span.done {
-      text-decoration: line-through;
-    }
-  </style>
+  <title>My Tasks</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
@@ -66,12 +12,27 @@
 
     <form id="task-form">
       <input type="text" id="task-input" placeholder="Add a task...">
-      <button type="submit">Add</button>
+      <select id="category">
+        <option value="Personal">Personal</option>
+        <option value="Work">Work</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Health">Health</option>
+      </select>
+      <input type="date" id="due-date">
+      <button type="submit">Add Task</button>
     </form>
 
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="done">Done</button>
+    </div>
+
+    <p id="task-count">0 of 0 tasks complete</p>
     <ul id="task-list"></ul>
+    <p id="empty-state">No tasks yet — add one above!</p>
   </div>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
